@@ -29,3 +29,9 @@ dist-ssr
 
 # PRUDEN core runtime state
 data/
+
+# PRUDEN commerce: private settings and sales records never go to Git
+commerce/config.ini
+commerce/data/
+__pycache__/
+*.pyc
