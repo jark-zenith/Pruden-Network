@@ -1,0 +1,59 @@
+/* PRUDEN Network v0.2: core status, live-link states, PRUDEN Connect shop. Uses the v0.1 design tokens. */
+.button:disabled,.icon-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.icon-button.danger:hover{border-color:#7a2433;color:#ff647c}
+
+.core-bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 14px;padding:11px 16px;border:1px solid var(--line);
+  background:#07090d;font-size:10px;letter-spacing:.16em;color:#8e98a8}
+.core-bar b,.core-bar span:first-child{color:var(--text)}
+.core-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:#5a6475;vertical-align:1px}
+.core-online .core-dot{background:#2dd486;box-shadow:0 0 10px #2dd486}
+.core-checking .core-dot{background:#f5b83d;animation:pn-blink 1s infinite}
+.core-unreachable{border-color:#522534}.core-unreachable .core-dot{background:#f22e4b;box-shadow:0 0 10px #f22e4b}
+.core-hint{letter-spacing:.02em;font-size:12px;color:#c7cfdb}.core-hint code{font-family:'DM Mono',monospace;color:#7fb0ff}
+
+.link-badge{display:inline-block;margin-left:10px;padding:3px 9px;border:1px solid var(--line);font-size:10px;letter-spacing:.16em;vertical-align:middle;color:#8e98a8}
+.link-live{border-color:#1d5a3f;color:#2dd486;box-shadow:0 0 14px rgba(45,212,134,.18)}
+.link-connecting,.link-reconnecting{border-color:#5a4719;color:#f5b83d;animation:pn-blink 1.4s infinite}
+.link-offline{border-color:#3a414d;color:#8e98a8}
+
+.console-notice{padding:12px 18px;border-top:1px solid #1d5a3f;border-bottom:1px solid #1d5a3f;background:rgba(45,212,134,.05);color:#7be3b2;font-size:11px}
+.node-away{background:#f5b83d;box-shadow:0 0 8px #f5b83d}
+.node-row.node-offline{opacity:.55}
+.message-line.own small{color:#7fb0ff}
+
+.visual-caption.caption-checking i{background:#f5b83d;box-shadow:0 0 10px #f5b83d}
+.visual-caption.caption-unreachable i{background:#f22e4b;box-shadow:0 0 10px #f22e4b}
+.visual-caption.caption-unreachable b{color:#ff647c}
+
+@keyframes pn-blink{50%{opacity:.45}}
+.pulse{animation:pn-blink 1.4s infinite;color:#f5b83d}
+
+/* PRUDEN Connect */
+.shop-banner{margin-bottom:18px;padding:11px 16px;border:1px solid #5a4719;background:rgba(245,184,61,.06);color:#f5b83d;font-size:10px;letter-spacing:.18em}
+.shop-error{margin-bottom:18px}
+.shop-muted{color:#8e98a8;font-size:14px;line-height:1.6}
+.shop-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.shop-tabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);background:#07090d;color:#8e98a8;
+  font-size:11px;letter-spacing:.16em;cursor:pointer}
+.shop-tabs button.is-active{border-color:#2c76ef;color:var(--text);box-shadow:0 0 22px rgba(23,107,255,.18)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.shop-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;
+  transition:border-color .2s,box-shadow .2s}
+.shop-card:hover{border-color:#2c4f86}
+.shop-card.is-selected{border-color:#2c76ef;box-shadow:0 0 30px rgba(23,107,255,.22)}
+.shop-card strong{font-size:28px;letter-spacing:-.02em}
+.shop-card small{font-size:9px;letter-spacing:.16em;color:#8e98a8}
+.shop-price{margin-top:auto;padding-top:10px;font-family:'DM Mono',monospace;color:#7fb0ff;font-size:15px}
+.shop-checkout{margin-top:22px;display:block}
+.shop-checkout h2{margin:8px 0 14px}
+.shop-checkout label{display:block;margin:12px 0;font-size:9px;letter-spacing:.16em;color:#8e98a8}
+.shop-checkout input{display:block;width:100%;max-width:420px;margin-top:7px;padding:12px 14px;border:1px solid var(--line);background:#05070a;color:var(--text);font-size:16px}
+.shop-checkout input:focus{outline:none;border-color:#2c76ef}
+.shop-status{display:flex;gap:18px;align-items:flex-start}
+.shop-status h2{margin:0 0 8px}
+.shop-status .ok{color:#2dd486}.shop-status .bad{color:#ff647c}
+.shop-code{display:inline-block;margin:6px 0 10px;padding:12px 18px;border:1px solid #2c76ef;font-family:'DM Mono',monospace;font-size:26px;letter-spacing:.2em;
+  box-shadow:0 0 26px rgba(23,107,255,.25)}
+.shop-sim{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed #5a4719}
+.shop-sim .eyebrow{width:100%;color:#f5b83d}
+@media (max-width:640px){.shop-status{flex-direction:column}.core-bar{gap:6px 14px}}

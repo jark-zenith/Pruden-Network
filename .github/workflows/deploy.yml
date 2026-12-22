@@ -28,6 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_BASE: /Pruden-Network/
+          # Set the repository variable PRUDEN_CORE_URL to a public HTTPS core so the console can connect.
+          VITE_API_URL: ${{ vars.PRUDEN_CORE_URL }}
+      # GitHub Pages has no SPA routing: serve the app for deep links too.
+      - run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
