@@ -18,19 +18,19 @@ The first operational layer includes:
 
 ## Run locally
 
-\`\`\`
+```
 npm install
 npm run build
 npm start
-\`\`\`
+```
 
-Then open \`http://localhost:8787\`.
+Then open `http://localhost:8787`.
 
-For frontend development, run \`npm run dev\` and keep the core server running on port 8787. Set \`VITE_API_URL\` when the core is hosted elsewhere.
+For frontend development, run `npm run dev` and keep the core server running on port 8787. Set `VITE_API_URL` when the core is hosted elsewhere.
 
 ## Architecture
 
-\`\`\`
+```
 PRUDEN NODE
     │ HTTPS
     ▼
@@ -44,7 +44,7 @@ API NODE REGISTRY SIGNAL BUS
  Future: persistent identity, PostgreSQL, Redis,
  WebSocket transport, native device agents,
  encrypted device tunnels and hardware gateways.
-\`\`\`
+```
 
 ## v0.1 limitation
 
